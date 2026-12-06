@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+=====================================================
+ HOW TO PERSONALIZE THIS PORTFOLIO
+=====================================================
+ 1. Open this file in any text editor (VS Code, Notepad...).
+ 2. Scroll down to the script section and find: const PORTFOLIO_DATA
+ 3. Replace every [YELLOW PLACEHOLDER] with your real text.
+    Yellow dashed boxes disappear automatically once the [brackets] are gone.
+ 4. Photo: set person.photo to "me.jpg" (put the file next to index.html).
+    The pixel hijab avatar is replaced everywhere by your photo.
+ 5. CV: set person.cv to e.g. "cv.pdf". Social links: set full URLs (https://...).
+ 6. Highlights: leave highlights: [] to auto-generate them, or write your own (3 is ideal).
+ 7. Add more items by copying one { ... } block inside any "items" list.
+ 8. Save and open index.html in your browser. To publish, upload to GitHub Pages / Netlify.
+=====================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152E">
+<title>Pixel Gacha Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="panel top"><span id="logo"></span><nav aria-label="Main"><a href="#info">About</a><a href="#gacha">Cards</a><a href="#contact">Contact</a><span id="navExt" style="display:contents"></span></nav></header>
+<main class="layout">
+<div class="left">
+<section class="panel info" id="info" aria-label="Introduction">
+  <div class="txt">
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="intro" id="intro"></p>
+    <p class="loc" id="loc"></p>
+    <div class="cta">
+      <button class="btn big" id="viewBtn" type="button">VIEW MY CARDS</button>
+      <a class="btn alt" id="cv" href="#" download></a>
+    </div>
+  </div>
+</section>
+<section class="panel contact" id="contact" aria-label="Contact"><div id="contactBox"></div></section>
+</div>
+<section class="panel gacha" id="gacha" aria-labelledby="gt">
+  <h2 id="gt">Pull your pack</h2>
+  <p class="sub">Tap the machine or press View My Cards. Six collectible cards are inside.</p>
+  <div class="stage">
+    <button class="machine" id="machine" type="button" aria-label="Pull the gacha machine to reveal six cards">
+    <svg viewBox="0 0 48 66" shape-rendering="crispEdges" aria-hidden="true">
+      <g fill="#9fd0f5" fill-opacity=".4"><rect x="13" y="1" width="22" height="1"/><rect x="10" y="2" width="28" height="1"/><rect x="8" y="3" width="32" height="23"/></g>
+      <g id="caps"></g>
+      <g fill="#fff" fill-opacity=".55"><rect x="11" y="6" width="2" height="9"/><rect x="11" y="16" width="2" height="2"/></g>
+      <rect x="7" y="26" width="34" height="3" fill="#ffd34d"/>
+      <rect x="6" y="29" width="36" height="31" fill="#e8553a"/>
+      <rect x="6" y="29" width="36" height="2" fill="#ff8a6a"/><rect x="6" y="29" width="2" height="31" fill="#b83a22"/><rect x="40" y="29" width="2" height="31" fill="#b83a22"/>
+      <rect x="12" y="33" width="24" height="13" fill="#fff4dc"/><rect x="12" y="45" width="24" height="1" fill="#d8c79c"/>
+      <g id="knob"><rect x="19" y="35" width="10" height="8" fill="#ffd34d"/><rect x="23" y="35" width="2" height="8" fill="#7a3b00"/></g>
+      <rect x="30" y="36" width="4" height="1" fill="#07152E"/>
+      <rect x="16" y="49" width="16" height="9" fill="#2a0b06"/><rect x="16" y="49" width="16" height="2" fill="#ff8a6a"/>
+      <rect x="4" y="60" width="12" height="4" fill="#7a1f12"/><rect x="32" y="60" width="12" height="4" fill="#7a1f12"/>
+    </svg>
+    <span class="cap" aria-hidden="true"><i class="t"></i><i class="b"></i></span>
+    <span class="burst" aria-hidden="true"></span>
+  </button>
+    <button class="btn alt replay" id="replay" type="button" disabled>REPLAY</button>
+  </div>
+  <div class="deckwrap" id="deckwrap" hidden><div class="deck" id="deck"></div></div>
+</section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="mw" id="mw">
+  <div class="mh"><span id="dn"></span><span class="badge" id="dr"></span><button class="btn sm alt x" id="dx" type="button" aria-label="Close"></button></div>
+  <h3 id="dt"></h3>
+  <div id="db" aria-live="polite"></div>
+  <div class="mf"><button class="btn sm" id="dp" type="button" aria-label="Previous card"></button><span id="dc"></span><button class="btn sm" id="dnx" type="button" aria-label="Next card"></button></div>
+</div></dialog>
+<div class="toast" id="toast" popover="manual" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
